@@ -1,6 +1,6 @@
 {
   "name": "@yuhe520521/providers-hub",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Read-only bridge to a local providers hub OpenAI-compatible gateway.",
   "type": "module",
   "main": "./index.mjs",
