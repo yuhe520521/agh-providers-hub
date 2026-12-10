@@ -1,0 +1,69 @@
+{
+  "name": "@yuhe520521/providers-hub",
+  "version": "0.1.0",
+  "description": "Read-only bridge to a local providers hub OpenAI-compatible gateway.",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "package.json"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0",
+    "agh": ">=0.1.0 <0.2.0"
+  },
+  "keywords": [
+    "agh-plugin",
+    "providers",
+    "gateway",
+    "openai-compatible"
+  ],
+  "agnes": {
+    "metadata": {
+      "displayName": "Providers Hub",
+      "summary": "Read-only status and model list for a local providers hub gateway.",
+      "description": "Exposes the local providers hub OpenAI-compatible gateway to the assistant through two read-only tools: a reachability and catalog summary, and a model id listing.",
+      "locales": {
+        "zh-CN": {
+          "displayName": "供应商中枢",
+          "summary": "本地供应商中枢网关的只读状态与模型清单。",
+          "description": "把本地供应商中枢的 OpenAI 兼容网关以两个只读工具的形式提供给助手：可达性与目录概况，以及模型 id 清单。"
+        }
+      }
+    },
+    "plugins": [
+      {
+        "id": "ext:agh-providers-hub/main",
+        "export": "main",
+        "apiRange": "^5.0.0",
+        "inject": [
+          "tools"
+        ],
+        "metadata": {
+          "displayName": "Providers Hub",
+          "summary": "Two read-only tools that probe a local providers hub gateway.",
+          "description": "Registers providers_hub_status and providers_hub_models, both issuing a single GET against the configured gateway endpoint.",
+          "locales": {
+            "zh-CN": {
+              "displayName": "供应商中枢",
+              "summary": "探测本地供应商中枢网关的两个只读工具。",
+              "description": "注册 providers_hub_status 与 providers_hub_models，两者都只向配置的网关端点发一次 GET 请求。"
+            }
+          }
+        }
+      }
+    ],
+    "provides": [
+      "tool"
+    ]
+  },
+  "agnesDocs": {
+    "en": "README.md",
+    "zh-CN": "README.zh-CN.md"
+  }
+}
